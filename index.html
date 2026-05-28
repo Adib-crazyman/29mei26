@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Untuk Kesayanganku, Ely ❤️</title>
+    
+    <!-- Font Elegan -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #fdf5f6;
+            --primary: #d49a89;
+            --secondary: #e8b4b8;
+            --accent: #c47b7b;
+            --text-dark: #4a3b3c;
+            --glass: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf5f6 0%, #f6e5e8 100%);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- BACKGROUND FLOWERS --- */
+        #bg-elements {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .flower-fall {
+            position: absolute;
+            top: -10%;
+            font-size: 20px;
+            opacity: 0.6;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(50px); opacity: 0; }
+        }
+
+        /* --- MUSIC BUTTON --- */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10001;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent);
+            box-shadow: 0 5px 15px rgba(212, 154, 137, 0.3);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+        .music-player:active { transform: scale(0.9); }
+
+        /* --- MOBILE CONTAINER --- */
+        #app-container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            margin: 0 auto;
+            background: rgba(253, 245, 246, 0.4);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            overflow-y: auto;
+            padding-bottom: 90px;
+            box-shadow: 0 0 30px rgba(212, 154, 137, 0.2);
+        }
+
+        /* --- MAIN GATE --- */
+        #main-gate {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #fdf5f6, #e8b4b8);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .gate-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 40px 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(212, 154, 137, 0.2);
+            backdrop-filter: blur(15px);
+            width: 85%;
+            max-width: 350px;
+        }
+
+        .gate-card h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .gate-input {
+            width: 100%;
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px dashed var(--secondary);
+            border-radius: 15px;
+            background: transparent;
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            color: var(--accent);
+            outline: none;
+        }
+        .gate-input::placeholder { letter-spacing: normal; color: #bca0a4; }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(196, 123, 123, 0.3);
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 450px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-radius: 40px;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(212, 154, 137, 0.15);
+            display: none;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #bca0a4;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        nav button.active {
+            color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        nav button.active::after {
+            content: '•';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        /* --- SECTIONS & HEADERS --- */
+        section {
+            display: none;
+            padding: 40px 25px;
+            animation: fadeIn 0.8s ease;
+        }
+        section.active { display: block; }
+
+        .sec-header { text-align: center; margin-bottom: 30px; }
+        .sec-header h2 { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--accent); line-height: 1; }
+        .sec-header p { font-size: 0.9rem; color: #8c7a7a; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* Lock Screen */
+        .lock-screen {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            margin-top: 50px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .lock-screen i { font-size: 3rem; color: var(--secondary); margin-bottom: 15px; }
+        .content-screen { display: none; animation: slideUp 0.8s ease; }
+
+        /* --- GAMES STYLING --- */
+        .bubble-container { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+        .bubble { width: 50px; height: 50px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); cursor: pointer; transition: 0.3s; }
+        .bubble.popped { transform: scale(0); opacity: 0; }
+
+        .quiz-btn { display: block; width: 100%; margin: 10px 0; padding: 12px; border-radius: 15px; background: white; border: 1px solid var(--secondary); color: var(--text-dark); font-family: 'Poppins'; transition: 0.3s; }
+        .quiz-btn:active { background: var(--secondary); color: white; }
+
+        .flower-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+        .flower-btn { font-size: 2.5rem; background: none; border: none; padding: 10px; transition: 0.2s; }
+        .flower-btn:active { transform: scale(1.2); }
+
+        #fill-heart { font-size: 5rem; color: #ddd; transition: color 0.3s, transform 0.1s; text-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        #fill-heart:active { transform: scale(0.9); }
+
+        .star-container { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+        .star-item { font-size: 2rem; color: #ddd; transition: 0.3s; cursor: pointer; text-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+        .star-item.lit { color: #f1c40f; text-shadow: 0 0 15px rgba(241, 196, 15, 0.6); transform: scale(1.2); }
+
+        /* --- CONTENT STYLING --- */
+        .elegant-box { background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(212, 154, 137, 0.15); margin-bottom: 20px; position: relative; }
+        .elegant-box::before { content: ''; position: absolute; inset: 5px; border: 1px solid var(--secondary); border-radius: 15px; pointer-events: none; }
+
+        .letter-text { font-family: 'Playfair Display', serif; line-height: 1.8; font-size: 0.95rem; color: #5a4b4c; text-align: justify; }
+
+        .timer-display { display: flex; justify-content: space-between; margin-top: 20px; }
+        .time-box { text-align: center; }
+        .time-box h3 { font-size: 1.8rem; color: var(--accent); font-family: 'Playfair Display'; }
+        .time-box span { font-size: 0.7rem; color: #8c7a7a; text-transform: uppercase; }
+
+        /* Gallery Grid */
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .polaroid { background: white; padding: 10px 10px 25px 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 5px; text-align: center; font-family: 'Great Vibes', cursive; font-size: 1.3rem; color: var(--accent); }
+        .polaroid img { width: 100%; height: 120px; object-fit: cover; border-radius: 3px; margin-bottom: 8px; }
+
+        /* List Maaf & Terima Kasih */
+        .msg-list { display: flex; flex-direction: column; gap: 15px; }
+        .msg-item { background: rgba(255,255,255,0.7); border-left: 4px solid var(--accent); padding: 15px; border-radius: 0 15px 15px 0; font-size: 0.9rem; line-height: 1.5; color: #5a4b4c; }
+        .msg-item.thanks { border-left-color: var(--primary); background: rgba(255, 255, 255, 0.9); }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bgMusic" loop>
+        <!-- Mengambil file lagu langsung dari folder yang sama -->
+        <source src="musik.mp3" type="audio/mp3">
+    </audio>
+    <div class="music-player" onclick="toggleMusic()">
+        <i id="music-icon" class="fas fa-play"></i>
+    </div>
+
+    <!-- BACKGROUND -->
+    <div id="bg-elements"></div>
+
+    <!-- GAME 1: GERBANG -->
+    <div id="main-gate">
+        <div class="gate-card">
+            <h1>Halo, Cantik</h1>
+            <p style="color: #8c7a7a; font-size: 0.9rem;">Masukkan tanggal jadian kita<br>(Format: DDMM)</p>
+            <input type="number" id="gateCode" class="gate-input" placeholder="****">
+            <button class="btn" onclick="checkGate()">Buka Gerbang</button>
+            <p id="gate-error" style="color: #c47b7b; margin-top: 15px; font-size: 0.8rem; display: none;">Kodenya kurang tepat, Sayang.</p>
+        </div>
+    </div>
+
+    <div id="app-container">
+        
+        <!-- HALAMAN 1: HOME -->
+        <section id="tab-home" class="active">
+            <div class="sec-header" style="margin-top: 50px;">
+                <!-- Mengambil foto profil langsung dari folder yang sama -->
+                <img src="profil.jpeg" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid white; box-shadow: 0 10px 20px rgba(212,154,137,0.3); margin-bottom: 20px;" alt="Bunga">
+                <h2>Ely Yulia Sari</h2>
+                <p>My Everything</p>
+            </div>
+            <div class="elegant-box" style="text-align: center;">
+                <i class="fas fa-quote-left" style="color: var(--secondary); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <p style="font-family: 'Playfair Display'; font-style: italic; color: #5a4b4c;">
+                    "Halo cantik selamat datang di rumah, mas tau kamu masih bete sama mas soal semalem, mas ngga ekspek kamu sampai blok mamas, kayanya udah se ngga saying itu ya dek kamu sama mas, mas juga sadar kalo aku ngga ada apa-apa nya dek buat kamu, aku juga gampang buat di gantiin sama orang lain, apalagi orang yag idaman kamu, mungkin ini web sederhana yang mas buat buat ngerayaain hari kecil kita dek, mungkin bagimu biasa aja yad ek atau mungkin ngga penting samsek, mas tau adek semalem lupa kalo aku ngga ngode, mungkin ini ucapan kecil dari mas dek, mas lapang dada dek kalo setelah ini kamu nyari yang lebih baik dari mas dek, semua kata hina dan haram darimu udah cukup dorong mas buat mundur dek, aku tau aku ngga pantas buat Perempuan hebat kaya kamu, tadinya isi web ini semua Kesan jatuh cintaku dek, tapi setelah kamu centang satu, mas sadar dek kamu berubah, mungkin aku yang ngubah kamu dek, mungkin kamu tumbuh dek, tapia da perubahan yang mas ngga suka dek, selamat tumbuh dek selamat juga ini Sembilan hari setelah Sembilan belas naik umur mu dek, tetap tumbuh jadi Wanita hebat ya dek."
+                </p>
+                <i class="fas fa-quote-right" style="color: var(--secondary); font-size: 1.5rem; margin-top: 10px;"></i>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: SURAT -->
+        <section id="tab-surat">
+            <div class="sec-header">
+                <h2>Surat Cinta</h2>
+                <p>Dari Hati Terdalam</p>
+            </div>
+
+            <div class="lock-screen" id="lock-surat">
+                <i class="fas fa-envelope-open-text"></i>
+                <h3 style="color: var(--accent); font-family: 'Playfair Display';">Surat Terkunci</h3>
+                <p style="font-size: 0.9rem; color: #8c7a7a; margin-top: 5px;">Pecahkan 3 gelembung hati ini.</p>
+                <div class="bubble-container">
+                    <div class="bubble" onclick="popBubble(this)">💖</div>
+                    <div class="bubble" onclick="popBubble(this)">💖</div>
+                    <div class="bubble" onclick="popBubble(this)">💖</div>
+                </div>
+            </div>
+
+            <div class="content-screen" id="content-surat">
+                <div class="elegant-box">
+                    <p class="letter-text">
+                       Hai kesayanganku, Dek Ely...
+<br><br>
+Mungkin ini terlihat sederhana, tapi aku membuat ini sambil membayangkan senyum di wajahmu dek atau mungkin prengat prengut ngeyelmu dek
+<br><br>
+Sejujurnya, aku ngga keberatan kalau suatu saat kamu lupa tentang hal-hal kecil di antara kita. Misalnya hari ini, Karena aku tahu dan aku sadar, mungkin aku ngga sepenting itu di hidupmu dek, hal ini selalu berpaju dikepalaku dek setiap kali kamu ngacangin aku dek, hal-hal kecil kamu sepelekan dek dan fakta kalo aku sangat bisa digantikan oleh siapa saja.
+<br><br>
+Namun, bagiku kamu tetaplah satu-satunya. Melihatmu berjuang untuk Savoca, untuk umroh sama mamak sama bapak, untuk studimu, bahkan hingga s2, hingga jadi gadis yang nanti punya anak hebat, aku selalu merasa bangga, bisa melihat Wanita kaya kamu tumbuh perlahan, Kamu adalah calon konselor dan pengusaha hebat, bahkan calon ibu hebat yang selalu menjadi tempat bersandarku yang paling nyaman.
+<br><br>
+Terima kasih sudah membiarkan aku menjadi bagian dari ceritamu, walau mungkin hanya sejenak, dan aku tidak tahu sampai kapan, raga dan hatiku ingin kekal di dua dunia, namun ucapmu mengertaku untuk mengalah pada inginmu dek, Aku sayang kamu. Dan pilihanmu
+<br><br>
+
+                    </p>
+                    <p style="text-align: right; font-family: 'Great Vibes'; font-size: 2rem; color: var(--accent); margin-top: 20px;">- Adib</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: WAKTU -->
+        <section id="tab-waktu">
+            <div class="sec-header">
+                <h2>Memori</h2>
+                <p>Detik Demi Detik</p>
+            </div>
+
+            <div class="lock-screen" id="lock-waktu">
+                <i class="fas fa-hourglass-half"></i>
+                <h3 style="color: var(--accent); font-family: 'Playfair Display'; margin-bottom: 10px;">Tes Kejujuran</h3>
+                <p style="font-size: 0.9rem; color: #8c7a7a; margin-bottom: 20px;">Seberapa besar porsi cintaku buat kamu?</p>
+                <button class="quiz-btn" onclick="checkQuiz(false)">Hanya 100%</button>
+                <button class="quiz-btn" onclick="checkQuiz(false)">9999% Sayang</button>
+                <button class="quiz-btn" onclick="checkQuiz(true)">Tak Terhingga ✨</button>
+                <p id="quiz-error" style="color: var(--accent); font-size: 0.8rem; margin-top: 10px; display: none;">Coba pikirkan lagi yang lebih besar! 🤭</p>
+            </div>
+
+            <div class="content-screen" id="content-waktu">
+                <div class="elegant-box">
+                    <h3 style="text-align: center; font-family: 'Playfair Display'; color: var(--accent); border-bottom: 1px solid var(--secondary); padding-bottom: 10px;">29 Juni 2024</h3>
+                    <div class="timer-display">
+                        <div class="time-box"><h3 id="t-hari">0</h3><span>Hari</span></div>
+                        <div class="time-box"><h3 id="t-jam">0</h3><span>Jam</span></div>
+                        <div class="time-box"><h3 id="t-menit">0</h3><span>Menit</span></div>
+                        <div class="time-box"><h3 id="t-detik">0</h3><span>Detik</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 4: PESONA -->
+        <section id="tab-pesona">
+            <div class="sec-header">
+                <h2>Pesona</h2>
+                <p>Taman Rahasia</p>
+            </div>
+
+            <div class="lock-screen" id="lock-pesona">
+                <i class="fas fa-seedling"></i>
+                <h3 style="color: var(--accent); font-family: 'Playfair Display'; margin-bottom: 10px;">Tebak Bunga</h3>
+                <p style="font-size: 0.9rem; color: #8c7a7a;">Pilih bunga yang paling merepresentasikanmu di mataku.</p>
+                <div class="flower-grid">
+                    <button class="flower-btn" onclick="checkFlower(false)">🌻</button>
+                    <button class="flower-btn" onclick="checkFlower(true)">🌹</button>
+                    <button class="flower-btn" onclick="checkFlower(false)">🌷</button>
+                </div>
+                <p id="flower-error" style="color: var(--accent); font-size: 0.8rem; display: none;">Ketulusanmu paling pas dengan (🌹).</p>
+            </div>
+
+            <div class="content-screen" id="content-pesona">
+                <div class="elegant-box" style="text-align: center;">
+                    <i class="fas fa-star" style="color: #e5b25d; font-size: 2rem;"></i>
+                    <h3 style="font-family: 'Playfair Display'; color: var(--accent); margin: 15px 0;">Kenapa Aku Bertahan</h3>
+                    <ul style="text-align: left; padding-left: 20px; font-size: 0.95rem; line-height: 1.8; color: #5a4b4c;">
+                        <li>Senyummu yang selalu meredam egoku.</li>
+                        <li>Caramu mendengarkan ceritaku.</li>
+                        <li>Karena kamu adalah kamu, yang selalu punya tempat di hatiku.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 5: GALERI -->
+        <section id="tab-galeri">
+            <div class="sec-header">
+                <h2>Galeri</h2>
+                <p>Jejak Langkah Kita</p>
+            </div>
+
+            <div class="lock-screen" id="lock-galeri">
+                <h3 style="color: var(--accent); font-family: 'Playfair Display'; margin-bottom: 10px;">Isi Hatiku</h3>
+                <p style="font-size: 0.9rem; color: #8c7a7a; margin-bottom: 20px;">Ketuk hati di bawah ini 5 kali.</p>
+                <div id="fill-heart" onclick="tapHeart()">🤍</div>
+                <div style="width: 100%; background: #eee; height: 10px; border-radius: 5px; margin-top: 20px;">
+                    <div id="heart-progress" style="width: 0%; background: var(--accent); height: 100%; border-radius: 5px; transition: 0.3s;"></div>
+                </div>
+            </div>
+
+            <div class="content-screen" id="content-galeri">
+                <div class="gallery-grid">
+                    <!-- Foto langsung dari folder yang sama -->
+                    <div class="polaroid">
+                        <img src="foto1.jpeg" alt="Kenangan 1">
+                        Sempurna
+                    </div>
+                    <div class="polaroid">
+                        <img src="foto2.jpeg" alt="Kenangan 2">
+                        Tawamu
+                    </div>
+                    <div class="polaroid">
+                        <img src="foto3.jpeg" alt="Kenangan 3">
+                        Kita
+                    </div>
+                    <div class="polaroid">
+                        <img src="foto4.jpeg" alt="Kenangan 4">
+                        Selamanya
+                    </div>
+                    <div class="polaroid">
+                        <img src="foto5.jpeg" alt="Kenangan 5">
+                        Cinta
+                    </div>
+                    <div class="polaroid">
+                        <img src="foto6.jpeg" alt="Kenangan 6">
+                        Cantik
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 6: MAAF & TERIMA KASIH -->
+        <section id="tab-maaf">
+            <div class="sec-header">
+                <h2>Pesan Terakhir</h2>
+                <p>Maaf & Terima Kasih</p>
+            </div>
+
+            <div class="lock-screen" id="lock-maaf">
+                <i class="fas fa-feather-alt"></i>
+                <h3 style="color: var(--accent); font-family: 'Playfair Display'; margin-bottom: 10px;">Kumpulkan Bintang</h3>
+                <p style="font-size: 0.9rem; color: #8c7a7a;">Sentuh 3 bintang untuk menerangi gelapnya hatiku.</p>
+                <div class="star-container">
+                    <i class="fas fa-star star-item" onclick="lightStar(this)"></i>
+                    <i class="fas fa-star star-item" onclick="lightStar(this)"></i>
+                    <i class="fas fa-star star-item" onclick="lightStar(this)"></i>
+                </div>
+            </div>
+
+            <div class="content-screen" id="content-maaf">
+                <div class="msg-list">
+                    <div class="msg-item">
+                        "Maaf ya, kalau selama ini aku belum bisa jadi laki-laki yang sempurna dan sering buat kamu kecewa."
+                    </div>
+                    <div class="msg-item thanks">
+                        "Terima kasih sudah sabar menghadapi semua kekuranganku yang kadang bikin kamu capek."
+                    </div>
+                    <div class="msg-item">
+                        "Maaf kalau kehadiranku kadang membebanimu dan aku ngga sadar akan hal itu."
+                    </div>
+                    <div class="msg-item thanks">
+                        "Terima kasih untuk setiap waktu yang sudah kamu luangkan buat aku, di sela-sela sibuknya kamu."
+                    </div>
+                    <div class="msg-item">
+                        "Maaf karena aku sadar, aku ini mudah digantikan, dan aku ngga punya banyak hal untuk dibanggakan."
+                    </div>
+                    <div class="msg-item thanks">
+                        "Terima kasih sudah jadi warna terindah di hidupku sejak 29 Juni 2024. Sehat selalu ya, dedek Ely."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- BOTTOM NAVBAR -->
+    <nav id="navbar">
+        <button class="nav-btn active" onclick="switchTab('home')" id="btn-home"><i class="fas fa-home"></i></button>
+        <button class="nav-btn" onclick="switchTab('surat')" id="btn-surat"><i class="fas fa-envelope-open-text"></i></button>
+        <button class="nav-btn" onclick="switchTab('waktu')" id="btn-waktu"><i class="fas fa-clock"></i></button>
+        <button class="nav-btn" onclick="switchTab('pesona')" id="btn-pesona"><i class="fas fa-sparkles"></i></button>
+        <button class="nav-btn" onclick="switchTab('galeri')" id="btn-galeri"><i class="fas fa-image"></i></button>
+        <button class="nav-btn" onclick="switchTab('maaf')" id="btn-maaf"><i class="fas fa-feather-alt"></i></button>
+    </nav>
+
+    <script>
+        /* --- AUDIO PLAYER LOGIC --- */
+        const bgMusic = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if(isPlaying) {
+                bgMusic.pause();
+                musicIcon.classList.remove('fa-pause');
+                musicIcon.classList.add('fa-play');
+            } else {
+                bgMusic.play();
+                musicIcon.classList.remove('fa-play');
+                musicIcon.classList.add('fa-pause');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        /* --- BACKGROUND FLOWER GENERATOR --- */
+        const bgElements = document.getElementById('bg-elements');
+        const flowers = ['🌸', '✨', '🤍', '🍂'];
+        
+        for(let i = 0; i < 25; i++) {
+            let el = document.createElement('div');
+            el.className = 'flower-fall';
+            el.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            el.style.animationDelay = (Math.random() * 5) + 's';
+            el.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            bgElements.appendChild(el);
+        }
+
+        /* --- GAME 1: GERBANG --- */
+        function checkGate() {
+            const val = document.getElementById('gateCode').value;
+            if(val === "2906") {
+                document.getElementById('main-gate').style.opacity = "0";
+                
+                // Coba putar musik otomatis
+                toggleMusic();
+
+                setTimeout(() => {
+                    document.getElementById('main-gate').style.display = "none";
+                    document.getElementById('navbar').style.display = "flex";
+                }, 1000);
+            } else {
+                document.getElementById('gate-error').style.display = "block";
+            }
+        }
+
+        /* --- NAVIGATION SYSTEM --- */
+        function switchTab(tabId) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById('tab-' + tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('active');
+            
+            document.getElementById('app-container').scrollTop = 0;
+        }
+
+        /* --- GAME 2: SURAT --- */
+        let bubblesPopped = 0;
+        function popBubble(el) {
+            if(!el.classList.contains('popped')) {
+                el.classList.add('popped');
+                bubblesPopped++;
+                if(bubblesPopped === 3) {
+                    setTimeout(() => unlockSection('surat'), 500);
+                }
+            }
+        }
+
+        /* --- GAME 3: WAKTU --- */
+        function checkQuiz(isCorrect) {
+            if(isCorrect) {
+                unlockSection('waktu');
+                startLoveTimer();
+            } else {
+                document.getElementById('quiz-error').style.display = "block";
+            }
+        }
+
+        /* --- GAME 4: PESONA --- */
+        function checkFlower(isCorrect) {
+            if(isCorrect) {
+                unlockSection('pesona');
+            } else {
+                document.getElementById('flower-error').style.display = "block";
+            }
+        }
+
+        /* --- GAME 5: GALERI --- */
+        let tapCount = 0;
+        const colors = ['#f5d0d6', '#ebaeb6', '#e08c96', '#d66a76', '#c47b7b'];
+        function tapHeart() {
+            tapCount++;
+            let progress = (tapCount / 5) * 100;
+            document.getElementById('heart-progress').style.width = progress + '%';
+            
+            if(tapCount <= 5) {
+                document.getElementById('fill-heart').style.color = colors[tapCount-1];
+            }
+            
+            if(tapCount >= 5) {
+                document.getElementById('fill-heart').innerText = '❤️';
+                setTimeout(() => unlockSection('galeri'), 600);
+            }
+        }
+
+        /* --- GAME 6: MAAF (Bintang) --- */
+        let litStars = 0;
+        function lightStar(el) {
+            if(!el.classList.contains('lit')) {
+                el.classList.add('lit');
+                litStars++;
+                if(litStars === 3) {
+                    setTimeout(() => unlockSection('maaf'), 600);
+                }
+            }
+        }
+
+        /* --- UNLOCK FUNCTION --- */
+        function unlockSection(id) {
+            document.getElementById('lock-' + id).style.display = 'none';
+            document.getElementById('content-' + id).style.display = 'block';
+        }
+
+        /* --- TIMER CINTA --- */
+        function startLoveTimer() {
+            const startDate = new Date("2024-06-29T00:00:00").getTime();
+            
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = now - startDate;
+                
+                document.getElementById('t-hari').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('t-jam').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('t-menit').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('t-detik').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
